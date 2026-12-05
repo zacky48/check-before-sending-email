@@ -56,9 +56,13 @@ async function main() {
     }
     
     // 添付ファイル
-    if (settingValues['attachment'] && target.attachments.length > 0) {
-        document.getElementById('attachments').innerHTML = CU.makeAttachmentsList();
-    }
+    if (settingValues['attachment']) {
+        if (target.attachments.length > 0) {
+            document.getElementById('attachments').innerHTML = CU.makeAttachmentsList();
+        } else if (settingValues['alwaysShowAttachment']) {
+            document.getElementById('attachments').innerHTML = CU.makeNoAttachmentList();
+        }
+    }    
 
     // （注意）チェック項目数をキーにしているメソッドはここより下で実行する
 

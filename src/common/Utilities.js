@@ -84,6 +84,7 @@ export class Utilities {
             "senderAllowList":          [],
             "destinationAllowList":     [], // v0.3.0までキー名は「allowList」だった
             "disableConfirmationScreen": false,
+            "alwaysShowAttachment":     false,
         };
 
         // 設定値オブジェクト取得

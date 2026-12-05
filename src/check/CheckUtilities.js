@@ -287,7 +287,8 @@ export class CheckUtilities {
         r += "<td class='item-name'>" + browser.i18n.getMessage('body') +"</td>";
         r += "<td><input type='checkbox' class='checkbox' name='checkitem'></td>";
         r += "<td class='detail'>";
-        r += "<textarea class='mailbody' disabled>" + body + "</textarea><br>";
+        // r += "<textarea class='mailbody' disabled>" + body + "</textarea><br>";
+        r += "<textarea class='mailbody' disabled>" + Utilities.sanitaize(body) + "</textarea><br>";        
         r += "<a href='#' id='openBodyWindow'>" + browser.i18n.getMessage('openBodyWindow') + "</a>";
         r += "</td>";
         r += "</tr>";
@@ -521,7 +522,28 @@ export class CheckUtilities {
 
         return r;
     }
-    
+
+    // 添付ファイルがない場合のチェック項目を作成する
+    makeNoAttachmentList() {
+        let r = '';
+
+        // チェック項目数のカウントアップ
+        this.#checkItemsNum++;
+
+        r += "<p>" + browser.i18n.getMessage('checkNoAttachment') + "</p>";
+        r += "<table class='main'>";
+        r += "<tr><td class='td01'></td><td class='td02'></td><td class='td03'></td></tr>";
+        r += "<tr>";
+        r += "<td class='item-name'>" + browser.i18n.getMessage('attachment') + "</td>";
+        r += "<td><input type='checkbox' class='checkbox' name='checkitem'></td>";
+        r += "<td class='attachments'>" + browser.i18n.getMessage('noAttachment') + "</td>";
+        r += "</tr>";
+        r += "</table>";
+        r += "<div class='space20'></div>";
+
+        return r;
+    }
+
     // B（バイト）をKB（キロバイトに変換する）
     byteToKbyte(num) {
     

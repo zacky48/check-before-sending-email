@@ -25,6 +25,9 @@ async function loadSettings() {
     // 添付ファイル
     document.getElementById('attachment').checked = settingValues['attachment'];
 
+    // 添付ファイルがない場合も確認項目を表示する。
+    document.getElementById('alwaysShowAttachment').checked = settingValues['alwaysShowAttachment'];
+
     // チェックを除外する送信元メールアドレス・ドメインリスト
     document.getElementById('senderAllowList').value = settingValues['senderAllowList'].join('\n');
 
@@ -36,7 +39,17 @@ async function loadSettings() {
 }
 
 // 設定値の保存（チェックボックスのみ）
-settingArea.addEventListener('click', async () => {
+settingArea.addEventListener('click', async (e) => {
+
+    // 添付ファイル関連の2項目を連動させる（await より前に実行する）
+    const attachment = document.getElementById('attachment');
+    const alwaysShowAttachment = document.getElementById('alwaysShowAttachment');
+    if (e.target === alwaysShowAttachment && alwaysShowAttachment.checked) {
+        attachment.checked = true;
+    }
+    if (e.target === attachment && !attachment.checked) {
+        alwaysShowAttachment.checked = false;
+    }
 
     // 設定値の取得
     let settingValues = await Utilities.getSettingValues();
@@ -58,6 +71,9 @@ settingArea.addEventListener('click', async () => {
 
     // 添付ファイル
     settingValues['attachment'] = document.getElementById('attachment').checked;
+
+    // 添付ファイルがない場合も確認項目を表示する。
+    settingValues['alwaysShowAttachment'] = document.getElementById('alwaysShowAttachment').checked;
  
     // チェック項目がない場合は、確認画面を表示させない。
     settingValues['disableConfirmationScreen'] = document.getElementById('disableConfirmationScreen').checked;

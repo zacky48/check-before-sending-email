@@ -287,7 +287,6 @@ export class CheckUtilities {
         r += "<td class='item-name'>" + browser.i18n.getMessage('body') +"</td>";
         r += "<td><input type='checkbox' class='checkbox' name='checkitem'></td>";
         r += "<td class='detail'>";
-        // r += "<textarea class='mailbody' disabled>" + body + "</textarea><br>";
         r += "<textarea class='mailbody' disabled>" + Utilities.sanitaize(body) + "</textarea><br>";        
         r += "<a href='#' id='openBodyWindow'>" + browser.i18n.getMessage('openBodyWindow') + "</a>";
         r += "</td>";

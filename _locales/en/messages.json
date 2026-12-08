@@ -127,5 +127,17 @@
     },
     "disableConfirmationScreenDescription": {
         "message": "If you do not want the confirmation screen to appear when there are no check items, check this setting."
+    },
+    "alwaysShowAttachment": {
+        "message": "Show the attachment check item even when there are no attachments."
+    },
+    "alwaysShowAttachmentDescription": {
+        "message": "When this setting is checked, the attachment check item is also shown for emails without attachments, and you cannot send the email until you check it. This helps prevent forgotten attachments."
+    },
+    "checkNoAttachment": {
+        "message": "There are no attachments. Please make sure you haven't forgotten to attach a file."
+    },
+    "noAttachment": {
+        "message": "No attachment is needed."
     }    
 }

@@ -127,5 +127,17 @@
     },
     "disableConfirmationScreenDescription": {
         "message": "チェック項目が1つもないときに確認画面を表示したくない場合は、この設定にチェックを入れてください。"
+    },
+    "alwaysShowAttachment": {
+        "message": "添付ファイルがない場合も確認項目を表示する。"
+    },
+    "alwaysShowAttachmentDescription": {
+        "message": "この設定にチェックを入れると、添付ファイルがないメールでも確認項目を表示し、チェックするまで送信できなくなります。ファイルの添付忘れ防止に役立ちます。"
+    },
+    "checkNoAttachment": {
+        "message": "添付ファイルがありません。添付し忘れていないか確認してください。"
+    },
+    "noAttachment": {
+        "message": "添付ファイルは不要です。"
     }
 }
